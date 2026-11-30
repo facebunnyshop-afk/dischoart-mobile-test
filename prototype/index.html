@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DischoArt · Live fit prototype</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#191612;color:#f6efe4;font:16px system-ui,sans-serif}
+header,main{max-width:760px;margin:auto;padding-inline:clamp(14px,4vw,32px)}
+header{padding-block:18px 6px;font-weight:650;letter-spacing:.09em}
+h1{font:400 clamp(1.8rem,5vw,2.6rem)/1.1 Georgia,serif;margin:0 0 8px}
+p{color:#e4d6c3;margin:0 0 14px}
+.stage{position:relative;width:100%;max-width:560px;margin:0 auto 10px;aspect-ratio:3/4;max-height:72vh;max-height:72svh;background:#151311;overflow:hidden;border-radius:6px}
+@media(orientation:landscape){.stage{aspect-ratio:4/3}}
+.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage video{object-fit:cover}
+.stage video.mirror{transform:scaleX(-1)}
+#overlay{pointer-events:none}
+#hint{position:absolute;inset:auto 0 45%;text-align:center;color:#cdbda7;margin:0;padding:0 20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.control{font:inherit;cursor:pointer;padding:10px 15px;border:1px solid #b59873;background:#272019;color:#f6efe4;border-radius:4px;min-height:44px;white-space:nowrap}
+.control:hover{background:#4e3b28}
+.control.primary{background:#eee0c7;color:#241b12;border-color:#eee0c7}
+.control[aria-pressed="true"]{background:#ffc84d;color:#191612;border-color:#ffc84d}
+.control[hidden]{display:none}
+.control:focus-visible{outline:2px solid #ffe7bd;outline-offset:3px}
+details{border-top:1px solid #3a3027;padding:10px 0}
+summary{cursor:pointer;font-weight:600;margin-bottom:8px}
+label{display:inline-flex;gap:6px;align-items:center;color:#e4d6c3}
+select,input[type=file]{font:inherit;max-width:100%}
+select{padding:6px}
+#status{min-height:1.4em}
+#hud{font:12px/1.45 ui-monospace,Consolas,monospace;background:#0f0d0b;color:#bfe8c8;padding:10px;border-radius:4px;white-space:pre-wrap;margin:0 0 12px}
+#clipLink{color:#ffd18e}
+</style>
+<header>DischoArt</header>
+<main>
+<h1>Live fit prototype</h1>
+<p>The selected shirt bends to your neck, shoulders and torso, its sleeves follow your arms, and bare arms stay in front of the print. Camera frames are processed on this device only.</p>
+<div class="stage" id="stage">
+  <video id="video" class="mirror" muted playsinline aria-label="Camera preview"></video>
+  <canvas id="view" aria-label="Shirt try-on preview"></canvas>
+  <canvas id="overlay" aria-hidden="true"></canvas>
+  <p id="hint">Start the camera, or load a recorded test clip.</p>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<div class="row">
+  <button class="control primary" id="start">Start camera</button>
+  <button class="control" id="stop" hidden>Stop</button>
+  <button class="control" id="fitMode" aria-pressed="false" title="Shortcut: C">Compare with today's overlay</button>
+</div>
+<details open>
+  <summary>Shirt</summary>
+  <div class="row">
+    <label>Colour <select id="colour"></select></label>
+    <label>Print artwork <input id="artwork" type="file" accept="image/png,image/webp,image/jpeg"></label>
+  </div>
+  <div class="row">
+    <button class="control" id="checker">Use checkerboard test print</button>
+    <button class="control" id="noPrint">Remove print</button>
+  </div>
+</details>
+<details>
+  <summary>Test tools</summary>
+  <div class="row">
+    <label>Replay a clip <input id="clip" type="file" accept="video/*"></label>
+    <button class="control" id="restart" hidden>Restart clip</button>
+  </div>
+  <div class="row">
+    <button class="control" id="record">Record 30 s test clip</button>
+    <a id="clipLink" hidden download>Save the recorded clip</a>
+  </div>
+  <div class="row">
+    <label><input type="checkbox" id="mirror" checked> Mirror</label>
+    <label><input type="checkbox" id="occlusion" checked> Arm occlusion</label>
+    <label><input type="checkbox" id="light" checked> Room lighting</label>
+    <label><input type="checkbox" id="debug"> Debug view</label>
+  </div>
+</details>
+<pre id="hud" hidden></pre>
+</main>
+<script type="module" src="app.js"></script>
+</html>
